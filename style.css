@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+:root {
+  /* Colors */
+
+  /* Primary */
+
+  --Blue-500: hsl(215, 51%, 70%);
+  --Cyan-400: hsl(178, 100%, 50%);
+
+  /* Neutral */
+
+  --Blue-950: hsl(217, 54%, 11%);
+  --Blue-900: hsl(216, 50%, 16%);
+  --Blue-800: hsl(215, 32%, 27%);
+  --White-color: hsl(0, 0%, 100%);
+
+  /* Font */
+  --para-Font-size: 18px;
+  --outfit-family: "Outfit", sans-serif;
+
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--Blue-950);
+  padding: 5rem;
+}
+
+.card__container {
+  display: flex;
+  flex-direction: column;
+  column-gap: 1rem;
+  padding: 1.4rem;
+  border-radius: .9rem;
+  background: var(--Blue-900);
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.home__container img {
+  display: flex;
+  width: 300px;
+  border-radius: .6rem;
+  cursor: pointer;
+}
+
+.image{
+  position: relative;
+  width: 300px;
+  border-radius: .6rem;
+  overflow: hidden;        
+  cursor: pointer;
+}
+
+
+.image::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 247, 0.45);  
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);   
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.image::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('icon-view.svg') center/44px 44px no-repeat;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+
+.image:hover::before,
+.image:hover::after{
+  opacity: 1;
+}
+
+.heading {
+  font-size: 1.3rem;
+  font-weight: 500;
+  font-family: var(--outfit-family);
+  line-height: 1.5;
+  color: var(--White-color);
+  cursor: pointer;
+  transition: all 0.4s;
+}
+
+.heading:hover {
+  color: var(--Cyan-400);
+} 
+
+.para {
+  font-size: var(--para-Font-size);
+  font-weight: 300;
+  font-family: var(--outfit-family);
+  line-height: 1.5;
+  color: var(--Blue-500);  
+}
+
+.about__container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.6rem;
+}
+
+.col__1,
+.col__2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .3rem;
+  cursor: pointer;
+}
+
+.col__1 span {
+  font-size: .9rem;
+  font-weight: 500;
+  font-family: var(--outfit-family);
+  line-height: 1.5;
+  color: var(--Cyan-400);  
+}
+
+.col__2 span {
+  font-size: .8rem;
+  font-weight: 500;
+  font-family: var(--outfit-family);
+  line-height: 1.5;
+  color: var(--Blue-500);  
+}
+
+.footer__container {
+  display: flex;
+  margin-top: 1.6rem;
+  border-top: 1px solid var(--Blue-800);
+  padding-top: 1rem;
+  gap: 1rem;
+}
+
+.footer__container img {
+  width: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--White-color);
+  cursor: pointer;
+}
+
+.footer__container span {
+  color: var(--White-color);
+  cursor: pointer;
+  transition: all 0.4s;
+}
+
+.footer__container span:hover {
+  color: var(--Cyan-400);
+}
